@@ -59,7 +59,7 @@ export default function Footer() {
         <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
           <WhatsAppIcon size={18} />
         </a>
-        <a href={`mailto:${profile.email}`} aria-label="Email">
+        <a href={profile.emailCompose} target="_blank" rel="noopener noreferrer" aria-label="Email">
           <Mail size={18} />
         </a>
       </div>

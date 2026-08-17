@@ -68,7 +68,7 @@ export default function Navbar() {
               </Link>
             ))}
           </div>
-          <a href={`mailto:${profile.email}`} className="nav-cta">
+          <a href={profile.emailCompose} target="_blank" rel="noopener noreferrer" className="nav-cta">
             Hire Me <ArrowUpRight size={14} />
           </a>
           <button className="nav-burger" aria-label="Toggle menu" onClick={() => setOpen((v) => !v)}>
@@ -98,7 +98,7 @@ export default function Navbar() {
                   {label}
                 </Link>
               ))}
-              <a href={`mailto:${profile.email}`} className="btn-primary">
+              <a href={profile.emailCompose} target="_blank" rel="noopener noreferrer" className="btn-primary">
                 Hire Me <ArrowUpRight size={14} />
               </a>
             </motion.div>

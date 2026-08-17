@@ -4,6 +4,7 @@ export const profile = {
   role: "Cybersecurity Student & Aspiring Penetration Tester",
   tagline: "status: open to security roles",
   email: "kcyber695@gmail.com",
+  emailCompose: "https://mail.google.com/mail/?view=cm&fs=1&to=kcyber695@gmail.com",
   linkedin: "https://www.linkedin.com/in/edward-jose-maria-3b47293a9",
   whatsapp: "https://wa.me/2347052023051",
   githubSecurity: "https://github.com/kcyberEd",

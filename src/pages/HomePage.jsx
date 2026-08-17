@@ -108,7 +108,7 @@ function Hero() {
               <Link to="/#work" className="btn-primary">
                 View my work <ArrowRight size={15} />
               </Link>
-              <a href={`mailto:${profile.email}`} className="btn-ghost">
+              <a href={profile.emailCompose} target="_blank" rel="noopener noreferrer" className="btn-ghost">
                 Get in touch
               </a>
             </motion.div>
@@ -136,9 +136,9 @@ function Hero() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.5 }}
             >
-              <span className="badge">
+              <a className="badge" href={profile.emailCompose} target="_blank" rel="noopener noreferrer">
                 <Mail size={13} /> {profile.email}
-              </span>
+              </a>
               <span className="sep" />
               <a className="badge" href={profile.githubSecurity} target="_blank" rel="noopener noreferrer">
                 <GithubIcon /> github.com/kcyberEd
@@ -567,7 +567,7 @@ function Journey() {
 
 function Contact() {
   const cards = [
-    { icon: Mail, color: "#fbbf24", label: "Email", handle: profile.email, href: `mailto:${profile.email}` },
+    { icon: Mail, color: "#fbbf24", label: "Email", handle: profile.email, href: profile.emailCompose },
     { icon: LinkedInIcon, color: "#60a5fa", label: "LinkedIn", handle: "edward-jose-maria", href: profile.linkedin },
     { icon: WhatsAppIcon, color: "#34d399", label: "WhatsApp", handle: "+234 705 202 3051", href: profile.whatsapp },
     { icon: GithubIcon, color: "#60a5fa", label: "GitHub · Security", handle: "kcyberEd", href: profile.githubSecurity },
@@ -587,7 +587,7 @@ function Contact() {
               Whether it's an internship, an entry-level security role, or a conversation about
               the work below — my inbox is open.
             </p>
-            <a href={`mailto:${profile.email}`} className="btn-primary">
+            <a href={profile.emailCompose} target="_blank" rel="noopener noreferrer" className="btn-primary">
               Send a message <ArrowRight size={15} />
             </a>
             <div className="contact-cards">

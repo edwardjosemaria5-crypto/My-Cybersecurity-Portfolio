@@ -1,9 +1,11 @@
 export function SectionHead({ eyebrow, title, children }) {
   return (
     <div className="section-head">
-      <span className="eyebrow">{eyebrow}</span>
-      <h2>{title}</h2>
-      {children ? <p>{children}</p> : null}
+      <span className="label">{eyebrow}</span>
+      <div className="section-head-row">
+        <h2>{title}</h2>
+        {children ? <p>{children}</p> : null}
+      </div>
     </div>
   );
 }

@@ -19,7 +19,7 @@ function PageHero() {
         <span className="eyebrow">case study &middot; flagship project</span>
         <h1>CyberShield</h1>
         <p className="lede">
-          A full-stack website security assessment platform. Submit a domain or
+          A website security assessment platform. Submit a domain or
           URL, and eleven detection modules collect evidence across URL
           structure, DNS, WHOIS, SSL/TLS, security headers, reputation,
           blacklists, phishing heuristics, typosquatting, brand impersonation
@@ -28,22 +28,22 @@ function PageHero() {
         </p>
         <div className="meta-strip">
           <div className="m">
-            <strong>ROLE</strong> solo builder — design, backend, frontend, docs
+            <strong>ROLE</strong> solo builder — design, security modules, docs
           </div>
           <div className="m">
             <strong>STATUS</strong> v1 released, tested
           </div>
           <div className="m">
-            <strong>BACKEND</strong> Python · FastAPI · SQLAlchemy
+            <strong>MODULES</strong> 11 detection modules
           </div>
           <div className="m">
-            <strong>FRONTEND</strong> React 19 · Vite · React Router
+            <strong>THREAT INTEL</strong> Google Safe Browsing v4 · VirusTotal v3
           </div>
           <div className="m">
-            <strong>TESTING</strong> 278 pytest cases, ESLint clean
+            <strong>TESTING</strong> 278 automated tests
           </div>
           <div className="m">
-            <strong>DEPLOY</strong> Docker Compose
+            <strong>REPORTING</strong> JSON · CSV · PDF
           </div>
         </div>
         <div className="project-links" style={{ marginTop: 24 }}>
@@ -95,15 +95,15 @@ export default function CyberShieldPage() {
         <div className="container">
           <h2>Architecture</h2>
           <p>
-            FastAPI backend, React SPA frontend, SQLite persistence through
-            SQLAlchemy, deployed with Docker Compose. External providers
-            (Google Safe Browsing, VirusTotal, an OpenAI-compatible endpoint)
-            are strictly optional and additive.
+            A registry-driven pipeline orchestrates eleven detection modules
+            against the target, feeding every signal into a deterministic Risk
+            Engine. External providers (Google Safe Browsing, VirusTotal, an
+            OpenAI-compatible endpoint) are strictly optional and additive.
           </p>
           <Figure
-            src="/assets/cybershield-architecture.png"
-            alt="CyberShield architecture diagram: React frontend, FastAPI backend, module pipeline, risk engine, SQLite database, external providers"
-            caption="v1 architecture: frontend ↔ FastAPI → services → modules → risk engine → SQLite, with optional external providers"
+            src="./assets/cybershield-architecture.png"
+            alt="CyberShield architecture diagram: target validation, module pipeline, risk engine, persisted reports, external providers"
+            caption="v1 architecture: target validation → module pipeline → risk engine → persisted reports, with optional external providers"
           />
         </div>
       </section>
@@ -117,7 +117,7 @@ export default function CyberShieldPage() {
               <strong>Validate</strong> — invalid URLs are rejected up front and never scanned by domain modules.
             </li>
             <li>
-              <strong>Scan concurrently</strong> — eleven registered modules collect evidence. URL-structure checks run first (sequentially); all domain modules run in parallel via <code>asyncio.gather</code> + <code>asyncio.to_thread</code>, which is why a full scan finishes in roughly 10–25 seconds.
+              <strong>Scan concurrently</strong> — eleven registered modules collect evidence. URL-structure checks run first (sequentially); all domain modules run in parallel, which is why a full scan finishes in roughly 10–25 seconds.
             </li>
             <li>
               <strong>Correlate threat intelligence</strong> — provider adapters reconcile only among <em>available</em> providers; an unavailable provider never counts as a dissenting vote.
@@ -262,7 +262,7 @@ export default function CyberShieldPage() {
           <h2>What this project demonstrates</h2>
           <ul>
             <li>
-              <strong>End-to-end security engineering</strong> — from threat model to shipped, containerized product with documentation.
+              <strong>Security engineering</strong> — from threat model to shipped product with documentation.
             </li>
             <li>
               <strong>Defensive depth</strong> — eleven independent detection domains, multi-provider threat-intel correlation, and a deterministic, auditable scoring model.

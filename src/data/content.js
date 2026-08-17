@@ -4,6 +4,8 @@ export const profile = {
   role: "Cybersecurity Student & Aspiring Penetration Tester",
   tagline: "status: open to security roles",
   email: "kcyber695@gmail.com",
+  linkedin: "https://www.linkedin.com/in/edward-jose-maria-3b47293a9",
+  whatsapp: "https://wa.me/2347052023051",
   githubSecurity: "https://github.com/kcyberEd",
   githubMain: "https://github.com/edwardjosemaria5-crypto",
   cybershieldRepo: "https://github.com/edwardjosemaria5-crypto/CyberShield",
@@ -16,8 +18,8 @@ export const terminalLines = [
   { text: "$ whoami" },
   { text: "edward — cybersecurity student / aspiring pentester", cls: "k" },
   { text: "$ cat skills.txt" },
-  { text: "defensive engineering:  python · fastapi · react · docker", cls: "v" },
-  { text: "offensive practice:    methodology · scoping · reporting", cls: "v" },
+  { text: "defensive engineering:    threat intel · phishing · dns · ssl/tls", cls: "v" },
+  { text: "offensive practice:       methodology · scoping · reporting", cls: "v" },
   { text: "principles:            evidence over alarm · deterministic & explainable", cls: "v" },
   { text: "$ ./cybershield --scan https://example.com" },
   { text: "trust_score=85 verdict=low_risk confidence=89% [ok]", cls: "k" },
@@ -26,7 +28,7 @@ export const terminalLines = [
 
 export const stats = [
   { num: "11", label: "detection modules in CyberShield" },
-  { num: "278", label: "passing backend tests" },
+  { num: "278", label: "passing tests" },
   { num: "3", label: "threat-intel layers (local + 2 providers)" },
   { num: "100%", label: "deterministic, evidence-based scoring" },
 ];
@@ -56,33 +58,6 @@ export const skills = [
       { label: "security headers" },
       { label: "DNS & WHOIS forensics" },
       { label: "blacklist & reputation checks" },
-    ],
-  },
-  {
-    icon: "\u{1F527}",
-    title: "Backend Development",
-    desc: "Python services designed with security boundaries from day one.",
-    chips: [
-      { label: "Python", hot: true },
-      { label: "FastAPI", hot: true },
-      { label: "SQLAlchemy / SQLite" },
-      { label: "Pydantic" },
-      { label: "asyncio concurrency" },
-      { label: "pytest (278 tests)" },
-    ],
-  },
-  {
-    icon: "\u{1F4BB}",
-    title: "Frontend & Tooling",
-    desc: "Interactive dashboards that make security findings readable.",
-    chips: [
-      { label: "React 19", hot: true },
-      { label: "Vite", hot: true },
-      { label: "React Router" },
-      { label: "CSS Modules" },
-      { label: "axios" },
-      { label: "Docker Compose" },
-      { label: "Git / GitHub" },
     ],
   },
   {
@@ -117,14 +92,14 @@ export const journey = [
   {
     date: "feb 2026",
     title: "First commit — CyberShield V2",
-    sub: "initial full-stack security assessment platform",
+    sub: "initial security assessment platform",
     body: "The first version of the platform: URL analysis, WHOIS, DNS, SSL/TLS, security headers, reputation, typosquatting (including homoglyphs and keyboard-adjacent variants), threat intel and reporting. The foundation of everything that followed.",
   },
   {
     date: "aug 2026",
     title: "Registry-driven pipeline & persistent history",
-    sub: "canonical schemas, concurrent scans, SQLAlchemy persistence",
-    body: "Re-architected the backend so every module returns one canonical ModuleResult contract, registered centrally, scanned concurrently, and scored by a deterministic Risk Engine. Added persistent scan history backed by SQLAlchemy with full report reconstruction.",
+    sub: "canonical schemas, concurrent scans, persistent history",
+    body: "Re-architected the platform so every module returns one canonical ModuleResult contract, registered centrally, scanned concurrently, and scored by a deterministic Risk Engine. Added persistent scan history with full report reconstruction.",
   },
   {
     date: "aug 2026",
@@ -135,8 +110,8 @@ export const journey = [
   {
     date: "aug 2026",
     title: "v1 release — CyberShield",
-    sub: "278 tests passing, Docker Compose deployment, full documentation",
-    body: "Released v1 with eleven modules, threat-intelligence correlation (Google Safe Browsing v4 + VirusTotal v3), a score-blind AI explanation layer, JSON/CSV/PDF reporting, a React dashboard, and a complete architecture document. Every scan is deterministic; every point in the score traces back to evidence.",
+    sub: "278 tests passing, full documentation",
+    body: "Released v1 with eleven modules, threat-intelligence correlation (Google Safe Browsing v4 + VirusTotal v3), a score-blind AI explanation layer, JSON/CSV/PDF reporting, and a complete architecture document. Every scan is deterministic; every point in the score traces back to evidence.",
   },
   {
     date: "aug 2026",
@@ -180,31 +155,30 @@ export const securityControls = [
 ];
 
 export const testResults = [
-  ["Backend pytest suite", "278 passed — modules, pipeline, risk engine, threat-intel adapters and correlation, all with injected mocks, no network or real keys"],
+  ["Automated test suite", "278 passed — modules, pipeline, risk engine, threat-intel adapters and correlation, all with injected mocks, no network or real keys"],
   ["Determinism", "The result is asserted byte-identical with the AI layer on, off, or failing"],
-  ["Frontend", "ESLint clean, production build succeeds"],
   ["Dependency health", "pip check — no broken requirements"],
-  ["Real-user walkthrough", "4/4 cases passed against the live API and built frontend during release preparation"],
+  ["Real-user walkthrough", "4/4 cases passed against the live application during release preparation"],
 ];
 
 export const screenshots = [
   {
-    src: "/assets/scan-result-view.png",
+    src: "./assets/scan-result-view.png",
     alt: "CyberShield scan result view with trust score, verdict and module posture scores",
     caption: "Assessment result: Trust Score gauge, per-severity signal counts and module posture scores",
   },
   {
-    src: "/assets/findings-view.png",
+    src: "./assets/findings-view.png",
     alt: "CyberShield detailed findings with severity rankings and recommendations",
     caption: "Severity-ranked findings with plain-language descriptions, evidence and recommendations",
   },
   {
-    src: "/assets/report-view.png",
+    src: "./assets/report-view.png",
     alt: "CyberShield persisted report with JSON, CSV and PDF export controls",
     caption: "Persisted report with JSON / CSV / PDF export controls",
   },
   {
-    src: "/assets/dashboard-view.png",
+    src: "./assets/dashboard-view.png",
     alt: "CyberShield dashboard showing a real scan of example.com",
     caption: "Dashboard — real scan of example.com: Trust Score 85/100, Low Risk, 89% confidence",
   },
@@ -222,4 +196,203 @@ export const pentestFindings = [
   ["Evidence", "Concrete proof — reproduced steps, requests, responses, observed behavior."],
   ["Risk assessment", "Impact and likelihood, so stakeholders can prioritize."],
   ["Remediation", "Specific fixes, prioritized — and verification steps to confirm the fix worked."],
+];
+
+export const heroStats = [
+  { value: 11, suffix: "", label: "detection modules" },
+  { value: 278, suffix: "", label: "passing tests" },
+  { value: 5, suffix: "", label: "public repos" },
+  { value: 3, suffix: "", label: "security disciplines" },
+];
+
+export const featuredWork = [
+  {
+    id: "cybershield",
+    name: "CyberShield",
+    sub: "Defensive Engineering · Platform",
+    accent: "#fbbf24",
+    url: "github.com/edwardjosemaria5-crypto/CyberShield",
+    platform: "PYP",
+    img: "./assets/dashboard-view.png",
+    body: "Website security assessment platform that scores any URL with deterministic, evidence-based risk analysis — 11 detection modules, 278 tests, multi-provider threat intel.",
+    tags: ["Threat Intel", "11 modules", "278 tests", "Risk Engine"],
+  },
+  {
+    id: "cybershield-v2",
+    name: "CyberShield V2",
+    sub: "Defensive Engineering · Registry Pipeline",
+    accent: "#2dd4bf",
+    url: "github.com/edwardjosemaria5-crypto/CyberShield-",
+    platform: "PYP",
+    img: "./assets/cybershield-architecture.png",
+    body: "Re-architected platform with a canonical ModuleResult contract, central module registry, concurrent scanning and a pure deterministic Risk Engine.",
+    tags: ["Module Registry", "Concurrency", "ModuleResult", "Risk Engine"],
+  },
+  {
+    id: "pentest-analysis",
+    name: "Pentest Analysis",
+    sub: "Offensive Security · Case Study",
+    accent: "#60a5fa",
+    url: "github.com/edwardjosemaria5-crypto/Cybersecurity-pratical",
+    platform: "DOC",
+    img: "./assets/scan-result-view.png",
+    body: "My first written penetration-testing engagement — executive summary, black-box/white-box/gray-box methodology, and severity-ranked technical findings.",
+    tags: ["Recon", "OWASP-style", "Reporting", "Evidence"],
+  },
+];
+
+export const aboutStats = [
+  { value: 278, suffix: "", label: "tests passing" },
+  { value: 11, suffix: "", label: "detection modules" },
+  { value: 100, suffix: "%", label: "deterministic scoring" },
+  { value: 2, suffix: "", label: "provider intel layers" },
+];
+
+export const services = {
+  feature: {
+    icon: "shield",
+    title: "Security Engineering",
+    subtitle: "— build & defend",
+    badge: "flagship discipline",
+    desc: "I build security products — from threat-intel correlation and deterministic risk engines with strict input validation and SSRF protection, to findings and reports that make security readable. Every system is designed so scoring stays deterministic and every point traces back to evidence.",
+    bullets: [
+      "Design & ship detection pipelines with clean module boundaries",
+      "Harden services: SSRF guards, environment-only secrets, CORS + output hardening",
+      "Produce findings and reports that non-experts can act on",
+    ],
+    stats: [
+      { value: "278", label: "tests passing" },
+      { value: "11", label: "modules in registry" },
+      { value: "2", label: "threat-intel providers" },
+    ],
+  },
+  disciplines: [
+    {
+      n: "02",
+      accent: "#60a5fa",
+      icon: "search",
+      title: "Offensive Security",
+      desc: "Black-box to white-box testing — recon, scoping and severity-ranked findings.",
+      tags: ["Recon", "Scope & ROE", "Vuln analysis"],
+    },
+    {
+      n: "03",
+      accent: "#34d399",
+      icon: "shield-check",
+      title: "Defensive Engineering",
+      desc: "Threat-intel correlation, phishing & typosquatting detection, SSL/header posture.",
+      tags: ["Threat intel", "Phishing", "SSL/TLS"],
+    },
+    {
+      n: "04",
+      accent: "#fbbf24",
+      icon: "file-text",
+      title: "Documentation & Reporting",
+      desc: "Pentest reports and technical documentation that turn raw findings into clear, prioritized action.",
+      tags: ["Report writing", "Executive summaries", "Evidence"],
+    },
+  ],
+};
+
+export const projects = [
+  {
+    id: "cybershield",
+    logo: "CS",
+    logoBg: "rgba(251, 191, 36, 0.12)",
+    logoColor: "#fbbf24",
+    title: "CyberShield",
+    sub: "URL risk assessment platform",
+    cats: ["Cybersecurity"],
+    featured: true,
+    tagline: "Detect malicious URLs before they reach the user",
+    desc: "Platform scoring any URL with deterministic, evidence-based risk analysis: 11 modules, Google Safe Browsing v4 + VirusTotal v3 correlation, score-blind AI explanations and JSON/CSV/PDF reporting.",
+    href: "/#/projects/cybershield",
+    repo: "https://github.com/edwardjosemaria5-crypto/CyberShield",
+  },
+  {
+    id: "cybershield-v2",
+    logo: "V2",
+    logoBg: "rgba(45, 212, 191, 0.12)",
+    logoColor: "#2dd4bf",
+    title: "CyberShield V2",
+    sub: "Registry-driven pipeline",
+    cats: ["Cybersecurity"],
+    featured: false,
+    tagline: "One canonical contract, zero surprises",
+    desc: "Re-architected the platform around a canonical ModuleResult contract with a central registry, concurrent async scanning and a pure deterministic Risk Engine — plus persistent history.",
+    href: "/#/projects/cybershield",
+    repo: "https://github.com/edwardjosemaria5-crypto/CyberShield-",
+  },
+  {
+    id: "pentest-analysis",
+    logo: "PT",
+    logoBg: "rgba(96, 165, 250, 0.12)",
+    logoColor: "#60a5fa",
+    title: "Pentest Analysis",
+    sub: "First engagement write-up",
+    cats: ["Cybersecurity", "Documentation"],
+    featured: false,
+    tagline: "Methodology, evidence and severity-ranked findings",
+    desc: "A written penetration-testing engagement: executive summary, scope & rules of engagement, black-box/white-box/gray-box methodology, and findings structured for immediate triage.",
+    href: "/#/projects/pentest",
+    repo: "https://github.com/edwardjosemaria5-crypto/Cybersecurity-pratical",
+  },
+  {
+    id: "pentest-reporting",
+    logo: "PR",
+    logoBg: "rgba(167, 139, 250, 0.12)",
+    logoColor: "#a78bfa",
+    title: "Pentest Reporting",
+    sub: "Report structure & standards",
+    cats: ["Documentation"],
+    featured: false,
+    tagline: "Findings stakeholders can act on",
+    desc: "The reporting foundation merged into CyberShield — findings structured as title & severity, description, evidence, risk assessment and remediation, so nothing gets lost in translation.",
+    href: "/#/projects/pentest",
+    repo: "https://github.com/edwardjosemaria5-crypto/Cybersecurity-pratical",
+  },
+];
+
+export const skillCategories = [
+  {
+    title: "Offensive Security",
+    color: "#60a5fa",
+    bars: [
+      { label: "Pentest methodology", pct: 88 },
+      { label: "Reconnaissance", pct: 82 },
+      { label: "Scoping & ROE", pct: 90 },
+      { label: "Reporting", pct: 85 },
+    ],
+  },
+  {
+    title: "Defensive Engineering",
+    color: "#34d399",
+    bars: [
+      { label: "Threat intelligence", pct: 90 },
+      { label: "Phishing detection", pct: 88 },
+      { label: "SSL/TLS analysis", pct: 84 },
+      { label: "Security headers", pct: 92 },
+    ],
+  },
+  {
+    title: "Documentation & Reporting",
+    color: "#a78bfa",
+    bars: [
+      { label: "Pentest report writing", pct: 85 },
+      { label: "Executive summaries", pct: 88 },
+      { label: "Technical documentation", pct: 90 },
+      { label: "Findings triage", pct: 87 },
+    ],
+  },
+];
+
+export const tools = [
+  "Python",
+  "Git",
+  "GitHub",
+  "Google Safe Browsing v4",
+  "VirusTotal v3",
+  "OpenAI-compatible API",
+  "DNS / WHOIS",
+  "OpenSSL",
 ];

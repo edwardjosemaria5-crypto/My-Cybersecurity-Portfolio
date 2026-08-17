@@ -397,3 +397,60 @@ export const tools = [
   "DNS / WHOIS",
   "OpenSSL",
 ];
+
+/* ------------------------------------------------------------
+   CMS-editable sections (managed from /#/admin).
+   Plain text fields may contain basic HTML (e.g. <strong>).
+   ------------------------------------------------------------ */
+
+export const DEFAULT_ADMIN_PASSWORD = "admin123";
+
+export const heroDefaults = {
+  eyebrow: "Cybersecurity Student — Defensive Engineering · Offensive Security · Reporting · Incident Response · Ethical Hacking",
+  name: "Edward",
+  surname: "Josemaria",
+  welcomeMessages: [
+    "Welcome to my portfolio",
+    "I'm Edward Josemaria",
+    "Cybersecurity Analyst",
+    "Aspiring Penetration Tester",
+    "Defensive Engineering · Offensive Security · Reporting",
+  ],
+  lede: "I build defensive security tooling, analyze infrastructure for weaknesses, and document everything I learn. Creator of <strong>CyberShield</strong> — a platform that scans any website and explains exactly why it trusts — or distrusts — it.",
+  latestShip: "Latest ship — CyberShield v1, 278 tests passing",
+  availability: "Available for security roles",
+  photo: "./assets/profile.jpg",
+};
+
+export const aboutDefaults = {
+  label: "about me",
+  heading: "I study how attackers think, so I can build systems that survive them",
+  paragraphs: [
+    "I'm a cybersecurity student focused on <strong>penetration testing</strong> — learning black-box, white-box and gray-box methodologies, reconnaissance, vulnerability analysis, and how to turn findings into clear, prioritized remediation plans.",
+    "To go beyond theory, I built <strong>CyberShield</strong> — a website security assessment platform with eleven detection modules, multi-provider threat-intel correlation, and a deterministic, auditable Trust Score.",
+    "My philosophy: <strong>deterministic, explainable, honest</strong> — the platform never treats missing data as proof of malice, and the AI explanation layer can never influence the score.",
+  ],
+  identityName: "Edward Josemaria",
+  identityRole: "Cybersecurity student · Builder",
+  status: "Available",
+  photo: "./assets/profile.jpg",
+  stats: aboutStats,
+};
+
+export const contactDefaults = {
+  label: "get in touch",
+  heading: "Let's secure something worth protecting",
+  body: "Whether it's an internship, an entry-level security role, or a conversation about the work below — my inbox is open.",
+  cards: [
+    { label: "Email", handle: "kcyber695@gmail.com", href: "https://mail.google.com/mail/?view=cm&fs=1&to=kcyber695@gmail.com" },
+    { label: "LinkedIn", handle: "edward-jose-maria", href: "https://www.linkedin.com/in/edward-jose-maria-3b47293a9" },
+    { label: "WhatsApp", handle: "+234 705 202 3051", href: "https://wa.me/2347052023051" },
+    { label: "GitHub · Security", handle: "kcyberEd", href: "https://github.com/kcyberEd" },
+    { label: "GitHub · Main", handle: "edwardjosemaria5-crypto", href: "https://github.com/edwardjosemaria5-crypto" },
+  ],
+};
+
+export const footerDefaults = {
+  credit: "Designed &amp; built by <strong>Edward Josemaria</strong> — Cybersecurity Student",
+  copy: "© 2026 Edward Josemaria · \"A failure to obtain evidence is never evidence of maliciousness.\"",
+};

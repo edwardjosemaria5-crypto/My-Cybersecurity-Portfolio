@@ -1,15 +1,10 @@
 import { Link } from "react-router-dom";
 import { DataTable, Callout, Figure } from "../components/ui";
-import {
-  profile,
-  modules,
-  verdictBands,
-  securityControls,
-  testResults,
-  screenshots,
-} from "../data/content";
+import { useContent } from "../cms/ContentContext";
 
 function PageHero() {
+  const { doc } = useContent();
+  const profile = doc.profile;
   return (
     <header className="page-hero">
       <div className="container">
@@ -60,6 +55,8 @@ function PageHero() {
 }
 
 export default function CyberShieldPage() {
+  const { doc } = useContent();
+  const cs = doc.cybershield;
   return (
     <>
       <PageHero />
@@ -144,7 +141,7 @@ export default function CyberShieldPage() {
           </p>
           <DataTable
             headers={["#", "Module", "Target", "What it checks"]}
-            rows={modules.map((m) => [m.n, m.name, m.target, m.desc])}
+            rows={cs.modules.map((m) => [m.n, m.name, m.target, m.desc])}
           />
         </div>
       </section>
@@ -177,7 +174,7 @@ export default function CyberShieldPage() {
             </li>
           </ul>
           <h3>Verdict bands</h3>
-          <DataTable headers={["Trust Score", "Verdict"]} rows={verdictBands} />
+          <DataTable headers={["Trust Score", "Verdict"]} rows={cs.verdictBands} />
         </div>
       </section>
 
@@ -231,14 +228,14 @@ export default function CyberShieldPage() {
             A security tool must be built securely. The strongest controls,
             each enforced by the test suite:
           </p>
-          <DataTable headers={["Control", "Implementation"]} rows={securityControls} />
+          <DataTable headers={["Control", "Implementation"]} rows={cs.securityControls} />
         </div>
       </section>
 
       <section className="body-block">
         <div className="container">
           <h2>Testing &amp; verification</h2>
-          <DataTable headers={["Check", "Result"]} rows={testResults} />
+          <DataTable headers={["Check", "Result"]} rows={cs.testResults} />
         </div>
       </section>
 
@@ -250,7 +247,7 @@ export default function CyberShieldPage() {
             running a real scan of <code>https://example.com</code> — no mock data.
           </p>
           <div className="gallery">
-            {screenshots.map((s) => (
+            {cs.screenshots.map((s) => (
               <Figure key={s.src} src={s.src} alt={s.alt} caption={s.caption} />
             ))}
           </div>

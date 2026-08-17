@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { profile } from "../data/content";
+import { useContent } from "../cms/ContentContext";
 
 const LINKS = [
   { id: "work", label: "work" },
@@ -14,6 +14,8 @@ const LINKS = [
 ];
 
 export default function Navbar() {
+  const { doc } = useContent();
+  const profile = doc.profile;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");

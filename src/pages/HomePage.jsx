@@ -12,18 +12,9 @@ import {
 } from "lucide-react";
 import Reveal from "../components/Reveal";
 import CountUp from "../components/CountUp";
+import Typewriter from "../components/Typewriter";
 import { SectionHead } from "../components/ui";
-import {
-  profile,
-  heroStats,
-  featuredWork,
-  aboutStats,
-  services,
-  projects,
-  skillCategories,
-  tools,
-  journey,
-} from "../data/content";
+import { useContent } from "../cms/ContentContext";
 
 const iconMap = {
   shield: ShieldCheck,
@@ -56,6 +47,10 @@ function PhotoFrame({ src, alt, className }) {
 }
 
 function Hero() {
+  const { doc } = useContent();
+  const hero = doc.hero;
+  const profile = doc.profile;
+  const heroStats = doc.stats;
   return (
     <header className="hero bg-grid">
       <div className="container">
@@ -67,25 +62,29 @@ function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              Cybersecurity Student — Defensive Engineering · Offensive Security · Reporting
+              {hero.eyebrow}
             </motion.span>
             <motion.h1
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.08 }}
             >
-              Edward <span className="text-gradient">Josemaria</span>
+              {hero.name} <span className="text-gradient">{hero.surname}</span>
             </motion.h1>
+            <motion.div
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.12 }}
+            >
+              <Typewriter messages={hero.welcomeMessages} prefix="> " className="hero-typewriter" />
+            </motion.div>
             <motion.p
               className="hero-lede"
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.16 }}
-            >
-              I build defensive security tooling, analyze infrastructure for weaknesses, and
-              document everything I learn. Creator of <strong>CyberShield</strong> — a
-              platform that scans any website and explains exactly why it trusts — or distrusts — it.
-            </motion.p>
+              dangerouslySetInnerHTML={{ __html: hero.lede }}
+            />
             <motion.div
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
@@ -95,7 +94,7 @@ function Hero() {
                 <span className="ship-icon">
                   <Rocket size={13} />
                 </span>
-                Latest ship — CyberShield v1, 278 tests passing
+                {hero.latestShip}
                 <ArrowRight size={13} />
               </Link>
             </motion.div>
@@ -158,11 +157,11 @@ function Hero() {
             <div className="hero-photo-offset" />
             <div className="hero-photo-glow" />
             <div className="hero-photo">
-              <PhotoFrame src="./assets/profile.jpg" alt="Edward Josemaria" />
+              <PhotoFrame src={hero.photo} alt="Edward Josemaria" />
               <div className="hero-photo-fade" />
             </div>
             <div className="available-badge">
-              <span className="dot" /> Available for security roles
+              <span className="dot" /> {hero.availability}
             </div>
           </motion.div>
         </div>
@@ -197,6 +196,9 @@ function WhatsAppIcon() {
 }
 
 function Work() {
+  const { doc } = useContent();
+  const featuredWork = doc.featuredWork;
+  const profile = doc.profile;
   return (
     <section className="section" id="work">
       <div className="container">
@@ -264,33 +266,22 @@ function Work() {
 }
 
 function About() {
+  const { doc } = useContent();
+  const about = doc.about;
   return (
     <section className="section section-border" id="about">
       <div className="container">
         <div className="about-grid">
           <div className="about-text">
-            <span className="label">about me</span>
-            <h2>I study how attackers think, so I can build systems that survive them</h2>
+            <span className="label">{about.label}</span>
+            <h2>{about.heading}</h2>
             <div className="bio">
-              <p>
-                I'm a cybersecurity student focused on <strong>penetration testing</strong> —
-                learning black-box, white-box and gray-box methodologies, reconnaissance,
-                vulnerability analysis, and how to turn findings into clear, prioritized
-                remediation plans.
-              </p>
-              <p>
-                To go beyond theory, I built <strong>CyberShield</strong> — a website
-                security assessment platform with eleven detection modules, multi-provider
-                threat-intel correlation, and a deterministic, auditable Trust Score.
-              </p>
-              <p>
-                My philosophy: <strong>deterministic, explainable, honest</strong> — the platform
-                never treats missing data as proof of malice, and the AI explanation layer can
-                never influence the score.
-              </p>
+              {about.paragraphs.map((p, i) => (
+                <p key={i} dangerouslySetInnerHTML={{ __html: p }} />
+              ))}
             </div>
             <div className="about-stats">
-              {aboutStats.map((s) => (
+              {about.stats.map((s) => (
                 <div className="card stat-card" key={s.label}>
                   <div className="stat-value">
                     <CountUp value={s.value} suffix={s.suffix} />
@@ -308,15 +299,15 @@ function About() {
               transition={{ duration: 0.7 }}
             >
               <div className="about-photo">
-                <PhotoFrame src="./assets/profile.jpg" alt="Edward Josemaria" />
+                <PhotoFrame src={about.photo} alt="Edward Josemaria" />
                 <div className="about-photo-fade" />
                 <div className="identity-card">
                   <div>
-                    <div className="name">Edward Josemaria</div>
-                    <div className="role">Cybersecurity student · Builder</div>
+                    <div className="name">{about.identityName}</div>
+                    <div className="role">{about.identityRole}</div>
                   </div>
                   <div className="status">
-                    <span className="dot" /> Available
+                    <span className="dot" /> {about.status}
                   </div>
                 </div>
               </div>
@@ -329,6 +320,8 @@ function About() {
 }
 
 function Services() {
+  const { doc } = useContent();
+  const services = doc.services;
   const f = services.feature;
   const FeatureIcon = iconMap[f.icon];
   return (
@@ -411,6 +404,9 @@ const CATEGORIES = [
 ];
 
 function Projects() {
+  const { doc } = useContent();
+  const projects = doc.projects;
+  const profile = doc.profile;
   const [cat, setCat] = useState("all");
 
   const counts = useMemo(() => {
@@ -491,6 +487,9 @@ function Projects() {
 }
 
 function Skills() {
+  const { doc } = useContent();
+  const skillCategories = doc.skillCategories;
+  const tools = doc.tools;
   return (
     <section className="section section-border" id="skills">
       <div className="container">
@@ -542,6 +541,8 @@ function Skills() {
 }
 
 function Journey() {
+  const { doc } = useContent();
+  const journey = doc.journey;
   return (
     <section className="section section-border" id="journey">
       <div className="container">
@@ -566,13 +567,25 @@ function Journey() {
 }
 
 function Contact() {
-  const cards = [
-    { icon: Mail, color: "#fbbf24", label: "Email", handle: profile.email, href: profile.emailCompose },
-    { icon: LinkedInIcon, color: "#60a5fa", label: "LinkedIn", handle: "edward-jose-maria", href: profile.linkedin },
-    { icon: WhatsAppIcon, color: "#34d399", label: "WhatsApp", handle: "+234 705 202 3051", href: profile.whatsapp },
-    { icon: GithubIcon, color: "#60a5fa", label: "GitHub · Security", handle: "kcyberEd", href: profile.githubSecurity },
-    { icon: GithubIcon, color: "#a78bfa", label: "GitHub · Main", handle: "edwardjosemaria5-crypto", href: profile.githubMain },
-  ];
+  const { doc } = useContent();
+  const contact = doc.contact;
+  const profile = doc.profile;
+
+  const pickIcon = (label) => {
+    const l = (label || "").toLowerCase();
+    if (l.includes("email")) return Mail;
+    if (l.includes("linkedin")) return LinkedInIcon;
+    if (l.includes("whatsapp")) return WhatsAppIcon;
+    return GithubIcon;
+  };
+
+  const cards = contact.cards.map((c) => ({
+    icon: pickIcon(c.label),
+    color: c.label.toLowerCase().includes("email") ? "#fbbf24" : "#60a5fa",
+    label: c.label,
+    handle: c.handle,
+    href: c.href,
+  }));
 
   return (
     <section className="section" id="contact">
@@ -581,12 +594,9 @@ function Contact() {
           <div className="contact-panel">
             <div className="glow-top" />
             <div className="glow-bot" />
-            <span className="label">get in touch</span>
-            <h2>Let's secure something worth protecting</h2>
-            <p>
-              Whether it's an internship, an entry-level security role, or a conversation about
-              the work below — my inbox is open.
-            </p>
+            <span className="label">{contact.label}</span>
+            <h2>{contact.heading}</h2>
+            <p>{contact.body}</p>
             <a href={profile.emailCompose} target="_blank" rel="noopener noreferrer" className="btn-primary">
               Send a message <ArrowRight size={15} />
             </a>

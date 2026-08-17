@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import CyberShieldPage from "./pages/CyberShieldPage";
 import PentestPage from "./pages/PentestPage";
+import AdminPage from "./pages/AdminPage";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -31,6 +32,7 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="/projects/cybershield" element={<CyberShieldPage />} />
           <Route path="/projects/pentest" element={<PentestPage />} />
           <Route path="*" element={<HomePage />} />

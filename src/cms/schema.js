@@ -1,0 +1,258 @@
+const f = (key, label, type = "text", extra = {}) => ({ key, label, type, ...extra });
+
+export const ADMIN_SECTIONS = [
+  {
+    key: "profile",
+    label: "Profile",
+    hint: "Identity, contact and repo links used across the whole site.",
+    type: "object",
+    fields: [
+      f("name", "Full name"),
+      f("brand", "Brand"),
+      f("role", "Role / headline"),
+      f("tagline", "Status tagline"),
+      f("email", "Email"),
+      f("emailCompose", "Email compose URL"),
+      f("linkedin", "LinkedIn URL"),
+      f("whatsapp", "WhatsApp URL"),
+      f("githubSecurity", "GitHub · Security URL"),
+      f("githubMain", "GitHub · Main URL"),
+      f("cybershieldRepo", "CyberShield repo URL"),
+      f("cybershieldMirror", "CyberShield mirror URL"),
+      f("cybershieldV2Repo", "CyberShield V2 repo URL"),
+      f("pentestRepo", "Pentest repo URL"),
+    ],
+  },
+  {
+    key: "hero",
+    label: "Hero",
+    hint: "The landing hero. The typewriter cycles through the welcome messages continuously.",
+    type: "object",
+    fields: [
+      f("eyebrow", "Eyebrow"),
+      f("name", "First name"),
+      f("surname", "Surname (gradient)"),
+      { key: "welcomeMessages", label: "Typewriter welcome messages", type: "strings" },
+      f("lede", "Intro paragraph", "textarea"),
+      f("latestShip", "Latest ship banner"),
+      f("availability", "Availability badge"),
+      { key: "photo", label: "Hero photo", type: "image" },
+    ],
+  },
+  {
+    key: "stats",
+    label: "Hero stats",
+    hint: "The counters under the hero headline.",
+    type: "list",
+    item: {
+      fields: [f("value", "Value"), f("suffix", "Suffix"), f("label", "Label")],
+    },
+  },
+  {
+    key: "about",
+    label: "About",
+    hint: "Bio section. Paragraphs may contain basic HTML like <strong>.",
+    type: "object",
+    fields: [
+      f("label", "Label"),
+      f("heading", "Heading"),
+      { key: "paragraphs", label: "Paragraphs", type: "strings" },
+      f("identityName", "Identity card — name"),
+      f("identityRole", "Identity card — role"),
+      f("status", "Identity card — status"),
+      { key: "photo", label: "Photo", type: "image" },
+      {
+        key: "stats",
+        label: "About stats",
+        type: "list",
+        item: { fields: [f("value", "Value"), f("suffix", "Suffix"), f("label", "Label")] },
+      },
+    ],
+  },
+  {
+    key: "services",
+    label: "Services",
+    hint: "Services & disciplines grid.",
+    type: "object",
+    fields: [
+      {
+        key: "feature",
+        label: "Feature block",
+        type: "group",
+        fields: [
+          f("icon", "Icon key (shield | search | shield-check | file-text)"),
+          f("title", "Title"),
+          f("subtitle", "Subtitle"),
+          f("badge", "Badge"),
+          f("desc", "Description", "textarea"),
+          { key: "bullets", label: "Bullets", type: "strings" },
+          {
+            key: "stats",
+            label: "Feature stats",
+            type: "list",
+            item: { fields: [f("value", "Value"), f("label", "Label")] },
+          },
+        ],
+      },
+      {
+        key: "disciplines",
+        label: "Core disciplines",
+        type: "list",
+        item: {
+          fields: [
+            f("n", "Number"),
+            f("accent", "Accent color", "color"),
+            f("icon", "Icon key", "text"),
+            f("title", "Title"),
+            f("desc", "Description", "textarea"),
+            { key: "tags", label: "Tags", type: "strings" },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    key: "skillCategories",
+    label: "Skills",
+    hint: "Skill bars grouped by category.",
+    type: "list",
+    item: {
+      fields: [
+        f("title", "Category title"),
+        f("color", "Bar color", "color"),
+        {
+          key: "bars",
+          label: "Skill bars",
+          type: "list",
+          item: { fields: [f("label", "Skill"), f("pct", "Percent (0–100)", "number")] },
+        },
+      ],
+    },
+  },
+  {
+    key: "tools",
+    label: "Tools",
+    hint: "The tool tags below the skill bars.",
+    type: "strings",
+  },
+  {
+    key: "journey",
+    label: "Journey",
+    hint: "Timeline entries, newest at top.",
+    type: "list",
+    item: {
+      fields: [f("date", "Date"), f("title", "Title"), f("sub", "Subtitle"), f("body", "Body", "textarea")],
+    },
+  },
+  {
+    key: "projects",
+    label: "Projects",
+    hint: "The filterable project grid.",
+    type: "list",
+    item: {
+      fields: [
+        f("id", "ID (slug)"),
+        f("logo", "Logo text"),
+        f("logoBg", "Logo background", "color"),
+        f("logoColor", "Logo color", "color"),
+        f("title", "Title"),
+        f("sub", "Subtitle"),
+        { key: "cats", label: "Categories (Cybersecurity, Documentation)", type: "strings" },
+        { key: "featured", label: "Featured project", type: "bool" },
+        f("tagline", "Tagline"),
+        f("desc", "Description", "textarea"),
+        f("href", "Case study link"),
+        f("repo", "Repo URL"),
+      ],
+    },
+  },
+  {
+    key: "featuredWork",
+    label: "Featured work",
+    hint: "The 'What I've shipped' cards. Images can be uploaded.",
+    type: "list",
+    item: {
+      fields: [
+        f("id", "ID (slug)"),
+        f("name", "Name"),
+        f("sub", "Subtitle"),
+        f("accent", "Accent color", "color"),
+        f("url", "URL shown in chrome bar"),
+        f("platform", "Platform badge"),
+        { key: "img", label: "Preview image", type: "image" },
+        f("body", "Body", "textarea"),
+        { key: "tags", label: "Tags", type: "strings" },
+      ],
+    },
+  },
+  {
+    key: "contact",
+    label: "Contact",
+    hint: "The get-in-touch panel and contact cards.",
+    type: "object",
+    fields: [
+      f("label", "Label"),
+      f("heading", "Heading"),
+      f("body", "Body", "textarea"),
+      {
+        key: "cards",
+        label: "Contact cards",
+        type: "list",
+        item: { fields: [f("label", "Label"), f("handle", "Handle / value"), f("href", "Link")] },
+      },
+    ],
+  },
+  {
+    key: "footer",
+    label: "Footer",
+    hint: "Footer credit and copyright lines. Basic HTML allowed.",
+    type: "object",
+    fields: [f("credit", "Credit line", "textarea"), f("copy", "Copyright line", "textarea")],
+  },
+  {
+    key: "cybershield",
+    label: "CyberShield case study",
+    hint: "Tables and screenshots on the CyberShield project page.",
+    type: "object",
+    fields: [
+      {
+        key: "modules",
+        label: "Detection modules",
+        type: "list",
+        item: {
+          fields: [f("n", "#", "number"), f("name", "Module name"), f("target", "Target"), f("desc", "What it checks")],
+        },
+      },
+      { key: "verdictBands", label: "Verdict bands table", type: "rows", cols: 2 },
+      { key: "securityControls", label: "Security controls table", type: "rows", cols: 2 },
+      { key: "testResults", label: "Testing & verification table", type: "rows", cols: 2 },
+      {
+        key: "screenshots",
+        label: "Live screenshots",
+        type: "list",
+        item: {
+          fields: [
+            { key: "src", label: "Image", type: "image" },
+            f("alt", "Alt text"),
+            f("caption", "Caption", "textarea"),
+          ],
+        },
+      },
+    ],
+  },
+  {
+    key: "pentest",
+    label: "Pentest page",
+    hint: "Tables on the Pentest documentation page.",
+    type: "object",
+    fields: [
+      { key: "methods", label: "Testing methodologies table", type: "rows", cols: 2 },
+      { key: "findings", label: "Findings structure table", type: "rows", cols: 2 },
+    ],
+  },
+];
+
+export const ADMIN_SETTINGS = {
+  key: "admin",
+  label: "Settings",
+};

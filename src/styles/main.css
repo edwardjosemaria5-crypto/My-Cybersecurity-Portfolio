@@ -1246,6 +1246,22 @@ img { max-width: 100%; display: block; }
 
 .footer .copy { font-size: 0.75rem; color: #3f3f46; }
 
+.footer .footer-admin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  color: #3f3f46;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border: 1px solid #1c1c22;
+  border-radius: 99px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.footer .footer-admin:hover { color: var(--accent); border-color: var(--accent-border); }
+
 /* ---------------- Project deep-dive pages ---------------- */
 
 .page-hero {
